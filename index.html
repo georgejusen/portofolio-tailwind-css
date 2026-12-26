@@ -1,160 +1,221 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id" class="scroll-smooth">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Portofolio Tailwind CSS</title>
+        <title>George Jusen — Portofolio</title>
         <link rel="stylesheet" href="dist/output.css">
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link
-            href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
             rel="stylesheet">
+        <script>
+            if (
+                localStorage.getItem('theme') === 'dark' ||
+                (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)
+            ) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        </script>
     </head>
 
-    <body>
+    <body class="bg-white text-dark dark:bg-dark dark:text-slate-100 transition-colors duration-300 antialiased">
         <!-- Header Start -->
-        <header class="bg-transparent absolute top-0 left-0 w-full flex items-center z-1">
+        <header class="bg-transparent absolute top-0 left-0 w-full flex items-center z-50 transition-all duration-300">
             <div class="container">
                 <div class="flex items-center justify-between relative">
                     <div class="px-4">
-                        <a class="font-bold text-lg text-primary py-6 block" href="#home">George </a>
+                        <a class="font-bold text-xl text-primary py-6 block tracking-tight" href="#home">
+                            George<span class="text-dark dark:text-white">.</span>
+                        </a>
                     </div>
-                    <div class="flex items-center px-4">
-                        <button type="button" name="hamburger" id="hamburger" class="block absolute right-4 lg:hidden">
+                    <div class="flex items-center px-4 gap-3">
+                        <nav id="nav-menu"
+                            class="hidden absolute py-5 bg-white dark:bg-slate-800 shadow-xl rounded-xl max-w-[250px] w-full right-4 top-full
+                            lg:block lg:static lg:bg-transparent lg:dark:bg-transparent lg:max-w-full lg:shadow-none lg:rounded-none lg:py-0">
+                            <ul class="block lg:flex lg:items-center">
+                                <li class="group">
+                                    <a href="#home"
+                                        class="text-base font-medium text-dark dark:text-slate-200 py-2 mx-6 flex group-hover:text-primary transition-colors">Beranda</a>
+                                </li>
+                                <li class="group">
+                                    <a href="#about"
+                                        class="text-base font-medium text-dark dark:text-slate-200 py-2 mx-6 flex group-hover:text-primary transition-colors">Tentang Saya</a>
+                                </li>
+                                <li class="group">
+                                    <a href="#portofolio"
+                                        class="text-base font-medium text-dark dark:text-slate-200 py-2 mx-6 flex group-hover:text-primary transition-colors">Portofolio</a>
+                                </li>
+                                <li class="group">
+                                    <a href="#clients"
+                                        class="text-base font-medium text-dark dark:text-slate-200 py-2 mx-6 flex group-hover:text-primary transition-colors">Pengalaman</a>
+                                </li>
+                                <li class="group">
+                                    <a href="#blog"
+                                        class="text-base font-medium text-dark dark:text-slate-200 py-2 mx-6 flex group-hover:text-primary transition-colors">Blog</a>
+                                </li>
+                                <li class="group">
+                                    <a href="#contact"
+                                        class="text-base font-medium text-dark dark:text-slate-200 py-2 mx-6 flex group-hover:text-primary transition-colors">Kontak</a>
+                                </li>
+                            </ul>
+                        </nav>
+
+                        <!-- Dark Mode Toggle -->
+                        <button id="dark-toggle" type="button" aria-label="Toggle Dark Mode"
+                            class="w-10 h-10 rounded-full flex items-center justify-center border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800/80 text-slate-700 dark:text-amber-400 hover:border-primary transition-all duration-300 mr-12 lg:mr-0">
+                            <!-- Sun Icon (shown in dark mode) -->
+                            <svg id="sun-icon" class="hidden dark:block w-5 h-5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z">
+                                </path>
+                            </svg>
+                            <!-- Moon Icon (shown in light mode) -->
+                            <svg id="moon-icon" class="block dark:hidden w-5 h-5" fill="none" stroke="currentColor"
+                                viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                                </path>
+                            </svg>
+                        </button>
+
+                        <!-- Hamburger Button -->
+                        <button type="button" name="hamburger" id="hamburger" aria-label="Menu"
+                            class="block absolute right-4 lg:hidden">
                             <span class="origin-top-left hamburger-line transition duration-300 ease-in-out"></span>
                             <span class="hamburger-line transition duration-300 ease-in-out"></span>
                             <span class="origin-bottom-left hamburger-line transition duration-300 ease-in-out"></span>
                         </button>
-                        <nav id="nav-menu" class=" hidden absolute py-5 bg-white shadow-lg rounded-lg max-w-[250px] w-full right-4 top-full
-                            lg:block lg:static lg:bg-transparent lg:max-w-full lg:shadow-none lg:rounded-none">
-                            <ul class="block lg:flex">
-                                <li class="group">
-                                    <a href="#home"
-                                        class="text-base text-dark py-2 mx-8 flex group-hover:text-primary">Beranda</a>
-                                </li>
-                                <li class="group">
-                                    <a href="#about"
-                                        class="text-base text-dark py-2 mx-8 flex group-hover:text-primary">Tentang
-                                        Saya</a>
-                                </li>
-                                <li class="group">
-                                    <a href="#portofolio"
-                                        class="text-base text-dark py-2 mx-8 flex group-hover:text-primary">Portofolio</a>
-                                </li>
-                                <li class="group">
-                                    <a href="#clients"
-                                        class="text-base text-dark py-2 mx-8 flex group-hover:text-primary">Client</a>
-                                </li>
-                                <li class="group">
-                                    <a href="#blog"
-                                        class="text-base text-dark py-2 mx-8 flex group-hover:text-primary">Blog</a>
-                                </li>
-                                <li class="group">
-                                    <a href="#contact"
-                                        class="text-base text-dark py-2 mx-8 flex group-hover:text-primary">Contact</a>
-                                </li>
-                            </ul>
-                        </nav>
                     </div>
                 </div>
             </div>
         </header>
         <!-- Header End -->
+
         <!-- Hero Section Start -->
-        <section id="home" class="pt-28">
+        <section id="home" class="pt-32 pb-16 lg:pt-36 overflow-hidden">
             <div class="container">
-                <div class="flex flex-wrap">
-                    <div class="w-full self-center px-4 lg:w-1/2">
-                        <h1 class="text-base font-semibold text-primary md:text-xl">Hallo Semua ✌️, perkenalkan saya
-                            <span class="block font-bold text-dark text-4xl mt-1 md:text-5xl">George Jusen</span>
+                <div class="flex flex-wrap items-center">
+                    <div class="w-full self-center px-4 lg:w-1/2 reveal">
+                        <span
+                            class="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
+                            Hallo Semua ✌️, perkenalkan saya
+                        </span>
+                        <h1 class="font-bold text-dark dark:text-white text-4xl mt-1 md:text-5xl lg:text-6xl tracking-tight">
+                            George Jusen
                         </h1>
-                        <h2 class="font-medium text-secondary text-lg mb-2 mt-2 md:mt-1">INFORMATICS |<span
-                                class="text-dark"> MULTIMEDIA</span></h2>
-                        <p class="font-medium text-secondary mb-10 leading-relaxed">Seorang antusias yang mengikuti
-                            serta belajar perkembangan <span class="text-dark font-bold">
-                                Teknologi dunia IT.</span></p>
-                        <a href=""
-                            class="text-base font-semibold text-white bg-primary py-3 px-8 rounded-full hover:shadow-lg hover:bg-yellow-500 transition duration-400 ease-in-out">Hubungi
-                            Saya</a>
-                    </div>
-                    <div class="w-full self-end px-4 lg:w-1/2">
-                        <div class="relative mt-10 lg:mt-9 lg:right-0">
-                            <img src="assets/img/1.png" alt="George Jusen" class="max-w-full mx-auto">
-                            <span
-                                class="absolute -bottom-2 -z-10 left-1/2 -translate-x-1/2 scale-80 md:scale-100 lg:scale-125"><svg
-                                    width="400px" height="400px" viewBox="0 0 200 200"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path fill="#F1C21B"
-                                        d=M29.3,-28.9C41.8,-24.4,58.3,-18.8,65.2,-7.4C72.2,4,69.5,21.3,62.1,37.6C54.8,53.9,42.8,69.3,28,73C13.2,76.8,-4.5,68.8,-16.7,58.8C-29,48.8,-35.8,36.7,-46.6,24C-57.4,11.3,-72.1,-2,-74.3,-17.2C-76.5,-32.5,-66.4,-49.7,-51.9,-53.8C-37.5,-57.9,-18.7,-48.9,-5.2,-42.7C8.4,-36.6,16.8,-33.3,29.3,-28.9Z"
-                                        transform="translate(100 100)" />
-                                </svg></span>
+                        <h2 class="font-medium text-secondary dark:text-slate-400 text-lg mb-4 mt-3">
+                            INFORMATICS <span class="text-primary mx-1">|</span>
+                            <span class="text-dark dark:text-slate-200 font-semibold">MULTIMEDIA</span>
+                        </h2>
+                        <p class="font-normal text-secondary dark:text-slate-400 mb-10 leading-relaxed max-w-lg">
+                            Seorang antusias yang mengikuti serta belajar perkembangan
+                            <span class="text-dark dark:text-white font-semibold">Teknologi dunia IT</span>, khususnya di bidang Web Development dan Multimedia.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#contact"
+                                class="text-base font-semibold text-white bg-primary py-3.5 px-8 rounded-full shadow-lg shadow-primary/30 hover:bg-blue-600 hover:-translate-y-0.5 transition-all duration-300">
+                                Hubungi Saya
+                            </a>
+                            <a href="#portofolio"
+                                class="text-base font-semibold text-dark dark:text-white border border-slate-300 dark:border-slate-700 py-3.5 px-8 rounded-full hover:border-primary hover:text-primary dark:hover:border-primary transition-all duration-300">
+                                Lihat Karya
+                            </a>
                         </div>
                     </div>
-
+                    <div class="w-full self-end px-4 lg:w-1/2 reveal">
+                        <div class="relative mt-12 lg:mt-0">
+                            <img src="assets/img/1.png" alt="George Jusen"
+                                class="max-w-full mx-auto relative z-10 drop-shadow-xl">
+                            <span
+                                class="absolute -bottom-2 z-0 left-1/2 -translate-x-1/2 scale-90 md:scale-100 lg:scale-110 animate-float pointer-events-none">
+                                <svg width="400px" height="400px" viewBox="0 0 200 200"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path fill="#F1C21B"
+                                        d="M29.3,-28.9C41.8,-24.4,58.3,-18.8,65.2,-7.4C72.2,4,69.5,21.3,62.1,37.6C54.8,53.9,42.8,69.3,28,73C13.2,76.8,-4.5,68.8,-16.7,58.8C-29,48.8,-35.8,36.7,-46.6,24C-57.4,11.3,-72.1,-2,-74.3,-17.2C-76.5,-32.5,-66.4,-49.7,-51.9,-53.8C-37.5,-57.9,-18.7,-48.9,-5.2,-42.7C8.4,-36.6,16.8,-33.3,29.3,-28.9Z"
+                                        transform="translate(100 100)" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
         <!-- Hero Section End -->
 
         <!-- Section About Start -->
-        <section id="about" class="pt-36 pb-36">
+        <section id="about" class="py-28 lg:py-36">
             <div class="container">
-                <div class="flex flex-wrap">
-                    <div class="w-full px-4 mb-10 lg:w-1/2">
-                        <h4 class="font-bold uppercase text-primary text-lg mb-5 max-w-md ">Tentang Saya</h4>
-                        <h2 class="font-bold text-dark text-3xl mb-3 lg:text-4xl">Yuk, Belajar Web Programming
+                <div class="flex flex-wrap items-center">
+                    <div class="w-full px-4 mb-10 lg:mb-0 lg:w-1/2 reveal">
+                        <h4 class="font-bold uppercase text-primary text-sm tracking-widest mb-3">Tentang Saya</h4>
+                        <h2 class="font-bold text-dark dark:text-white text-3xl mb-4 lg:text-4xl leading-snug">
+                            Yuk, Belajar Web Programming
                         </h2>
-                        <p class="font-medium text-base text-secondary max-w-xl lg:text-lg">Perkenalkan Saya <span
-                                class="text-sky-500 font-bold">George Jusen</span> Mahasiswa Informatika di Yogyakarta
-                            yang menyukai bidang <span class="text-sky-500 font-bold">Front-End Developer</span> dan
-                            memiliki hobi di bidang <span class="font-bold text-slate-700"> Multimedia</span>. </p>
+                        <p class="font-normal text-base text-secondary dark:text-slate-400 max-w-xl lg:text-lg leading-relaxed">
+                            Perkenalkan Saya <span class="text-primary font-semibold">George Jusen</span>, Mahasiswa
+                            Informatika di Yogyakarta yang menyukai bidang
+                            <span class="text-primary font-semibold">Front-End Developer</span> dan memiliki hobi di bidang
+                            <span class="font-semibold text-dark dark:text-slate-200">Multimedia</span>.
+                        </p>
                     </div>
-                    <div class="w-full px-4 lg:w-1/2 ">
-                        <h3 class="font-semibold text-dark text-2xl mb-4 lg:mt-10">Mari Berteman</h3>
-                        <p class="font-medium text-base text-secondary mb-6 lg:text-lg">Saya aktif di Social Media
-                            terutama Tiktok dan YouTube karena memiliki hobi membuat karya konten Multimedia. </p>
-                        <div class="flex items-center">
-                            <!-- YouTube -->
-                            <a href="https://youtube.com/@georgejusen4440" target="_blank"
-                                class="w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                                <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                                    class="fill-current">
-                                    <title>YouTube</title>
-                                    <path
-                                        d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                                </svg>
-                            </a>
-                            <!-- Facebook -->
-                            <a href="https://web.facebook.com/profile.php?id=100088055513837" target="_blank"
-                                class="w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                                <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                                    class="fill-current">
-                                    <title>Facebook</title>
-                                    <path
-                                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                                </svg>
-                            </a>
-                            <!-- Instagram -->
-                            <a href="https://www.instagram.com/georgejusen_/" target="_blank"
-                                class="w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                                <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                                    class="fill-current">
-                                    <title>Instagram</title>
-                                    <path
-                                        d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
-                                </svg>
-                            </a>
-                            <a href="https://www.tiktok.com/@georgejusen" target="_blank"
-                                class="w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                                <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
-                                    class="fill-current">
-                                    <title>Tiktok</title>
-                                    <path
-                                        d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
-                                </svg>
-                            </a>
+                    <div class="w-full px-4 lg:w-1/2 reveal">
+                        <div class="p-8 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+                            <h3 class="font-semibold text-dark dark:text-white text-2xl mb-3">Mari Berteman</h3>
+                            <p class="font-normal text-base text-secondary dark:text-slate-400 mb-6 leading-relaxed">
+                                Saya aktif di Social Media terutama TikTok dan YouTube karena memiliki hobi membuat karya konten Multimedia.
+                            </p>
+                            <div class="flex items-center gap-3">
+                                <!-- YouTube -->
+                                <a href="https://youtube.com/@georgejusen4440" target="_blank" rel="noopener noreferrer"
+                                    aria-label="YouTube"
+                                    class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary hover:bg-primary hover:text-white dark:hover:border-primary transition-all duration-300 hover:-translate-y-0.5">
+                                    <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        class="fill-current">
+                                        <title>YouTube</title>
+                                        <path
+                                            d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                                    </svg>
+                                </a>
+                                <!-- Facebook -->
+                                <a href="https://web.facebook.com/profile.php?id=100088055513837" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Facebook"
+                                    class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary hover:bg-primary hover:text-white dark:hover:border-primary transition-all duration-300 hover:-translate-y-0.5">
+                                    <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        class="fill-current">
+                                        <title>Facebook</title>
+                                        <path
+                                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                                    </svg>
+                                </a>
+                                <!-- Instagram -->
+                                <a href="https://www.instagram.com/georgejusen_/" target="_blank"
+                                    rel="noopener noreferrer" aria-label="Instagram"
+                                    class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary hover:bg-primary hover:text-white dark:hover:border-primary transition-all duration-300 hover:-translate-y-0.5">
+                                    <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        class="fill-current">
+                                        <title>Instagram</title>
+                                        <path
+                                            d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
+                                    </svg>
+                                </a>
+                                <!-- TikTok -->
+                                <a href="https://www.tiktok.com/@georgejusen" target="_blank" rel="noopener noreferrer"
+                                    aria-label="TikTok"
+                                    class="w-10 h-10 rounded-full flex justify-center items-center border border-slate-300 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-primary hover:bg-primary hover:text-white dark:hover:border-primary transition-all duration-300 hover:-translate-y-0.5">
+                                    <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                                        class="fill-current">
+                                        <title>TikTok</title>
+                                        <path
+                                            d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
+                                    </svg>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -162,73 +223,84 @@
         </section>
         <!-- Section About End -->
 
-        <!-- portofolio start -->
-        <section id="portofolio" class="pt-36 pb-16 bg-slate-100">
+        <!-- Portofolio Start -->
+        <section id="portofolio" class="pt-28 pb-20 bg-slate-100 dark:bg-slate-900/60 transition-colors duration-300">
             <div class="container">
-                <div class="w-full p-4">
+                <div class="w-full px-4 reveal">
                     <div class="max-w-xl mx-auto text-center mb-16">
-                        <h4 class="font-semibold text-lg text-primary mb-2">Portofolio</h4>
-                        <h2 class="font-bold text-dark text-3xl mb-4 sm:text-4xl lg:text-4xl">Daftar Karya Project</h2>
-                        <p class="font-medium text-medium text-secondary md:text-lg">Saya ada membuat sebuah portofolio
-                            mulai dari Website, Data Analyst, dan Video</p>
+                        <h4 class="font-bold uppercase text-primary text-sm tracking-widest mb-2">Portofolio</h4>
+                        <h2 class="font-bold text-dark dark:text-white text-3xl mb-4 sm:text-4xl">Daftar Karya Project</h2>
+                        <p class="font-normal text-base text-secondary dark:text-slate-400 md:text-lg">
+                            Kumpulan proyek pilihan mulai dari Website, Data Analyst, hingga Multimedia.
+                        </p>
                     </div>
                 </div>
                 <div class="w-full px-4 flex flex-wrap justify-center xl:w-10/12 xl:mx-auto">
-                    <div class="mb-12 p-4 md:w-1/2">
-                        <div class="rounded-md shadow-md overflow-hidden">
-                            <img src="dist/portofolio/1.png" alt="Drones" width="100%">
+                    <div class="mb-10 p-4 md:w-1/2 reveal">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 dark:border-slate-700/60 h-full">
+                            <div class="rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-700">
+                                <img src="dist/portofolio/1.png" alt="RevoU Software Engineering"
+                                    class="w-full hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <h3 class="font-semibold text-xl text-dark dark:text-white mt-5 mb-2">
+                                RevoU Software Engineering
+                            </h3>
+                            <p class="font-normal text-base text-secondary dark:text-slate-400 leading-relaxed">
+                                Membuat sebuah Landing Page responsif menggunakan HTML, CSS, dan JavaScript.
+                            </p>
                         </div>
-                        <h3 class="font-semibold text-xl text-dark mt-5 mb-3">RevoU Software Engineering</h3>
-                        <p class="font-medium text-base text-secondary">Membuat sebuah Landing Page sederhana
-                            menggunakan HTML, CSS, dan JS.</p>
                     </div>
-                    <div class="mb-12 p-4 md:w-1/2">
-                        <div class="rounded-md shadow-md overflow-hidden">
-                            <img src="dist/portofolio/2.png" alt="Github" width="100%">
+                    <div class="mb-10 p-4 md:w-1/2 reveal">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 dark:border-slate-700/60 h-full">
+                            <div class="rounded-xl overflow-hidden bg-slate-200 dark:bg-slate-700">
+                                <img src="dist/portofolio/2.png" alt="Dashboard Unit Rental PT.TRUST"
+                                    class="w-full hover:scale-105 transition-transform duration-500">
+                            </div>
+                            <h3 class="font-semibold text-xl text-dark dark:text-white mt-5 mb-2">
+                                Dashboard Unit Rental PT.TRUST
+                            </h3>
+                            <p class="font-normal text-base text-secondary dark:text-slate-400 leading-relaxed">
+                                Membuat sistem Dashboard analitik yang terintegrasi dengan
+                                <span class="text-amber-600 dark:text-amber-400 font-semibold">Microsoft Power BI</span>
+                                saat magang di PT. Tambang Raya Usaha Tama.
+                            </p>
                         </div>
-                        <h3 class="font-semibold text-xl text-dark mt-5 mb-3">Dashboard Unit Rental PT.TRUST</h3>
-                        <p class="font-medium text-base text-secondary">Membuat sebuah sistem Dashboard yang
-                            terintegrasi dengan <span class="text-yellow-600 text-bold">Microsoft Power BI</span> saat
-                            magang di PT. Tambang Raya Usaha Tama.
-                        </p>
                     </div>
-
                 </div>
             </div>
         </section>
-        <!-- portofolio end -->
+        <!-- Portofolio End -->
 
         <!-- Section Client Start -->
-        <section id="clients" class="pt-36 pb-32 bg-slate-800 ">
+        <section id="clients" class="py-28 bg-slate-800 dark:bg-slate-950 transition-colors duration-300">
             <div class="container">
-                <div class="w-full p-4">
-                    <div class=" mx-auto text-center mb-16">
-                        <h4 class="font-semibold text-lg text-primary mb-2">Pengalaman</h4>
-                        <h2 class="font-bold text-white text-3xl mb-4 sm:text-4xl lg:text-4xl">Yang Pernah Bekerjasama
-                        </h2>
-                        <p class="font-medium text-medium text-secondary md:text-lg">Lorem, ipsum dolor sit amet
-                            consectetur
-                            adipisicing elit. Molestiae incidunt ratione corporis?</p>
+                <div class="w-full px-4 reveal">
+                    <div class="max-w-xl mx-auto text-center mb-14">
+                        <h4 class="font-bold uppercase text-primary text-sm tracking-widest mb-2">Pengalaman</h4>
+                        <h2 class="font-bold text-white text-3xl mb-4 sm:text-4xl">Yang Pernah Bekerjasama</h2>
+                        <p class="font-normal text-slate-400 md:text-lg">
+                            Beberapa perusahaan dan mitra teknologi yang menjadi inspirasi serta bagian dari perjalanan belajar saya.
+                        </p>
                     </div>
                 </div>
 
-                <div class="w-full px-4">
-                    <div class="flex flex-wrap items-center justify-center">
-                        <a href="#"
-                            class="max-w-[120px] mx-4 py-4 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 lg:mx-6 xl:mx-8">
-                            <img src="assets/clients/Google.svg" alt="">
+                <div class="w-full px-4 reveal">
+                    <div class="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+                        <a href="#clients"
+                            class="max-w-[120px] py-3 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 hover:scale-105">
+                            <img src="assets/clients/Google.svg" alt="Google">
                         </a>
-                        <a href="#"
-                            class="max-w-[120px] mx-4 py-4 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 lg:mx-6 xl:mx-8">
-                            <img src="assets/clients/Shopee.svg" alt="">
+                        <a href="#clients"
+                            class="max-w-[120px] py-3 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 hover:scale-105">
+                            <img src="assets/clients/Shopee.svg" alt="Shopee">
                         </a>
-                        <a href="#"
-                            class="max-w-[120px] mx-4 py-4 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 lg:mx-6 xl:mx-8">
-                            <img src="assets/clients/Gojek.svg" alt="">
+                        <a href="#clients"
+                            class="max-w-[120px] py-3 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 hover:scale-105">
+                            <img src="assets/clients/Gojek.svg" alt="Gojek">
                         </a>
-                        <a href="#"
-                            class="max-w-[120px] mx-4 py-4 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 lg:mx-6 xl:mx-8">
-                            <img src="assets/clients/Traveloka.svg" alt="">
+                        <a href="#clients"
+                            class="max-w-[120px] py-3 grayscale opacity-60 transition duration-500 hover:grayscale-0 hover:opacity-100 hover:scale-105">
+                            <img src="assets/clients/Traveloka.svg" alt="Traveloka">
                         </a>
                     </div>
                 </div>
@@ -237,54 +309,75 @@
         <!-- Section Client End -->
 
         <!-- Section Blog Start -->
-        <section id="blog" class="pt-36 pb-32 bg-slate-100">
+        <section id="blog" class="py-28 bg-slate-100 dark:bg-slate-900/60 transition-colors duration-300">
             <div class="container">
-                <div class="w-full px-4">
+                <div class="w-full px-4 reveal">
                     <div class="max-w-xl mx-auto text-center mb-16">
-                        <h4 class="font-semibold text-lg text-primary mb-2">Blog</h4>
-                        <h2 class="font-bold text-dark text-3xl mb-4 sm:text-4xl lg:text-4xl">Tulisan Terkini</h2>
-                        <p class="font-medium text-medium text-secondary md:text-lg">Lorem ipsum dolor sit amet
-                            consectetur adipisicing elit. Porro laudantium obcaecati necessitatibus pariatur.</p>
+                        <h4 class="font-bold uppercase text-primary text-sm tracking-widest mb-2">Blog</h4>
+                        <h2 class="font-bold text-dark dark:text-white text-3xl mb-4 sm:text-4xl">Tulisan Terkini</h2>
+                        <p class="font-normal text-base text-secondary dark:text-slate-400 md:text-lg">
+                            Catatan, ulasan perangkat, dan tips seputar pemrograman serta teknologi.
+                        </p>
                     </div>
                 </div>
                 <div class="flex flex-wrap">
-                    <div class="w-full px-4 lg:w-1/2 xl:w-1/3">
-                        <div class="bg-white  rounded-xl overflow-hidden shadow-lg mb-10">
-                            <img src="https://source.unsplash.com/360x200?mechanical+keyboard" alt="programming"
-                                class="w-full">
+                    <div class="w-full px-4 lg:w-1/2 xl:w-1/3 reveal">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 mb-10 border border-slate-100 dark:border-slate-700/60">
+                            <div class="h-52 overflow-hidden bg-slate-200 dark:bg-slate-700">
+                                <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+                                    alt="Mecha Fighter Keyboard" loading="lazy"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
                             <div class="py-8 px-6">
-                                <h3><a class="block mb-3 font-semibold text-xl text-dark hover:text-primary truncate"
-                                        href="">Mecha Fighter Keyboard</a></h3>
-                                <p class="font-medium text-base text-secondary mb-6">Lorem ipsum dolor sit amet
-                                    consectetur adipisicing elit. Dolorum, porro.</p>
-                                <a class="font-medium text-small bg-primary py-2 px-4 rounded-lg hover:opacity-80 text-white"
-                                    href="#">Baca Selengkapnya</a>
+                                <h3>
+                                    <a class="block mb-3 font-semibold text-xl text-dark dark:text-white hover:text-primary dark:hover:text-primary truncate transition-colors"
+                                        href="#blog">Mecha Fighter Keyboard</a>
+                                </h3>
+                                <p class="font-normal text-base text-secondary dark:text-slate-400 mb-6 leading-relaxed">
+                                    Mengulas pengalaman mengetik dan kenyamanan switch mekanikal untuk produktivitas coding harian.
+                                </p>
+                                <a class="inline-block font-medium text-sm bg-primary py-2.5 px-5 rounded-lg hover:bg-blue-600 text-white transition-colors"
+                                    href="#blog">Baca Selengkapnya</a>
                             </div>
                         </div>
                     </div>
-                    <div class="w-full px-4 lg:w-1/2 xl:w-1/3">
-                        <div class="bg-white  rounded-xl overflow-hidden shadow-lg mb-10">
-                            <img src="https://source.unsplash.com/360x200?Design" alt="programming" class="w-full">
+                    <div class="w-full px-4 lg:w-1/2 xl:w-1/3 reveal">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 mb-10 border border-slate-100 dark:border-slate-700/60">
+                            <div class="h-52 overflow-hidden bg-slate-200 dark:bg-slate-700">
+                                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=600&q=80"
+                                    alt="Tips Belajar Programming" loading="lazy"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
                             <div class="py-8 px-6">
-                                <h3><a class="block mb-3 font-semibold text-xl text-dark hover:text-primary truncate"
-                                        href=""> Tips Belajar Programming</a></h3>
-                                <p class="font-medium text-base text-secondary mb-6">Lorem ipsum dolor sit amet
-                                    consectetur adipisicing elit. Dolorum, porro.</p>
-                                <a class="font-medium text-small bg-primary py-2 px-4 rounded-lg hover:opacity-80 text-white"
-                                    href="#">Baca Selengkapnya</a>
+                                <h3>
+                                    <a class="block mb-3 font-semibold text-xl text-dark dark:text-white hover:text-primary dark:hover:text-primary truncate transition-colors"
+                                        href="#blog">Tips Belajar Programming</a>
+                                </h3>
+                                <p class="font-normal text-base text-secondary dark:text-slate-400 mb-6 leading-relaxed">
+                                    Langkah praktis membangun konsistensi belajar Front-End Web Development dari nol hingga mahir.
+                                </p>
+                                <a class="inline-block font-medium text-sm bg-primary py-2.5 px-5 rounded-lg hover:bg-blue-600 text-white transition-colors"
+                                    href="#blog">Baca Selengkapnya</a>
                             </div>
                         </div>
                     </div>
-                    <div class="w-full px-4 lg:w-1/2 xl:w-1/3">
-                        <div class="bg-white  rounded-xl overflow-hidden shadow-lg mb-10">
-                            <img src="https://source.unsplash.com/360x200?Hacking" alt="programming" class="w-full">
+                    <div class="w-full px-4 lg:w-1/2 xl:w-1/3 reveal">
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 mb-10 border border-slate-100 dark:border-slate-700/60">
+                            <div class="h-52 overflow-hidden bg-slate-200 dark:bg-slate-700">
+                                <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80"
+                                    alt="Ethical Hacking" loading="lazy"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                            </div>
                             <div class="py-8 px-6">
-                                <h3><a class="block mb-3 font-semibold text-xl text-dark hover:text-primary truncate"
-                                        href="">Ethical Hacking</a></h3>
-                                <p class="font-medium text-base text-secondary mb-6">Lorem ipsum dolor sit amet
-                                    consectetur adipisicing elit. Dolorum, porro.</p>
-                                <a class="font-medium text-small bg-primary py-2 px-4 rounded-lg hover:opacity-80 text-white"
-                                    href="#">Baca Selengkapnya</a>
+                                <h3>
+                                    <a class="block mb-3 font-semibold text-xl text-dark dark:text-white hover:text-primary dark:hover:text-primary truncate transition-colors"
+                                        href="#blog">Ethical Hacking</a>
+                                </h3>
+                                <p class="font-normal text-base text-secondary dark:text-slate-400 mb-6 leading-relaxed">
+                                    Pengenalan dasar keamanan siber dan pentingnya menjaga keamanan aplikasi web modern.
+                                </p>
+                                <a class="inline-block font-medium text-sm bg-primary py-2.5 px-5 rounded-lg hover:bg-blue-600 text-white transition-colors"
+                                    href="#blog">Baca Selengkapnya</a>
                             </div>
                         </div>
                     </div>
@@ -294,36 +387,39 @@
         <!-- Section Blog End -->
 
         <!-- Section Contact Start -->
-        <section id="contact" class="pt-36 pb-32">
+        <section id="contact" class="py-28">
             <div class="container">
-                <div class="w-full px-4">
+                <div class="w-full px-4 reveal">
                     <div class="max-w-xl mx-auto text-center mb-16">
-                        <h4 class="font-semibold text-lg text-primary mb-2">Contact</h4>
-                        <h2 class="font-bold text-dark text-3xl mb-4 sm:text-4xl lg:text-4xl">Hubungi Saya</h2>
-                        <p class="font-medium text-medium text-secondary md:text-lg">Lorem ipsum dolor, sit amet
-                            consectetur adipisicing elit. Iusto, aspernatur.</p>
+                        <h4 class="font-bold uppercase text-primary text-sm tracking-widest mb-2">Kontak</h4>
+                        <h2 class="font-bold text-dark dark:text-white text-3xl mb-4 sm:text-4xl">Hubungi Saya</h2>
+                        <p class="font-normal text-base text-secondary dark:text-slate-400 md:text-lg">
+                            Punya ide proyek atau ingin berkolaborasi? Silakan kirimkan pesan melalui formulir di bawah ini.
+                        </p>
                     </div>
                 </div>
-                <form>
+                <form class="reveal">
                     <div class="w-full lg:w-2/3 lg:mx-auto">
-                        <div class="w-full px-4 mb-8">
-                            <label for="name" class="text-base text-primary font-bold">Nama</label>
-                            <input type="text" id="name"
-                                class="w-full bg-slate-200 text-dark p-3 rounded-md focus:ring-primary focus:ring-1 focus:border-primary">
+                        <div class="w-full px-4 mb-6">
+                            <label for="name" class="block text-sm text-primary font-semibold mb-2">Nama</label>
+                            <input type="text" id="name" placeholder="Nama lengkap Anda"
+                                class="w-full bg-slate-100 dark:bg-slate-800 text-dark dark:text-white p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
+                        </div>
+                        <div class="w-full px-4 mb-6">
+                            <label for="email" class="block text-sm text-primary font-semibold mb-2">Email</label>
+                            <input type="email" id="email" placeholder="nama@email.com"
+                                class="w-full bg-slate-100 dark:bg-slate-800 text-dark dark:text-white p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all">
                         </div>
                         <div class="w-full px-4 mb-8">
-                            <label for="email" class="text-base text-primary font-bold">Email</label>
-                            <input type="text" id="email"
-                                class="w-full bg-slate-200 text-dark p-3 rounded-md focus:ring-primary focus:ring-1 focus:border-primary">
-                        </div>
-                        <div class="w-full px-4 mb-8">
-                            <label for="message" class="text-base text-primary font-bold">Pesan</label>
-                            <textarea type="text" id="email"
-                                class="w-full bg-slate-200 text-dark p-3 rounded-md focus:ring-primary focus:ring-1 focus:border-primary h-32"></textarea>
+                            <label for="message" class="block text-sm text-primary font-semibold mb-2">Pesan</label>
+                            <textarea id="message" placeholder="Tulis pesan Anda di sini..."
+                                class="w-full bg-slate-100 dark:bg-slate-800 text-dark dark:text-white p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all h-36"></textarea>
                         </div>
                         <div class="w-full px-4">
-                            <button
-                                class="text-base font-semibold text-white bg-primary py-3 px-8 rounded-full w-full hover:opacity-80 hover:shadow-lg transition duration-500">Kirim</button>
+                            <button type="submit"
+                                class="text-base font-semibold text-white bg-primary py-3.5 px-8 rounded-full w-full shadow-lg shadow-primary/30 hover:bg-blue-600 hover:-translate-y-0.5 transition-all duration-300">
+                                Kirim Pesan
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -332,107 +428,112 @@
         <!-- Section Contact End -->
 
         <!-- Footer Start -->
-        <footer class="bg-dark pt-24 pb-12">
+        <footer class="bg-dark dark:bg-slate-950 pt-24 pb-12 border-t border-slate-800">
             <div class="container">
                 <div class="flex flex-wrap">
-                    <div class="w-full px-4 mb-12 text-slate-300 font-medium md:w-1/3">
-                        <h2 class="font-bold text-4xl text-white mb-5">WPU</h2>
-                        <h3 class="font-bold text-2xl mb-2">Hubungi saya</h3>
-                        <p>george.jusen.gj@gmail.com</p>
-                        <p>Jembatan Merah, Condong Catur, Sleman</p>
-                        <p>Yogyakarta</p>
+                    <div class="w-full px-4 mb-12 text-slate-300 font-normal md:w-1/3">
+                        <h2 class="font-bold text-3xl text-white mb-5">George Jusen</h2>
+                        <h3 class="font-semibold text-lg text-white mb-2">Hubungi Saya</h3>
+                        <p class="text-slate-400">george.jusen.gj@gmail.com</p>
+                        <p class="text-slate-400">Jembatan Merah, Condong Catur, Sleman</p>
+                        <p class="text-slate-400">Yogyakarta</p>
                     </div>
                     <div class="w-full px-4 mb-12 md:w-1/3">
                         <h3 class="font-semibold text-xl text-white mb-5">Kategori</h3>
-                        <ul class="text-slate-300">
+                        <ul class="text-slate-400">
                             <li>
-                                <a href="#" class="inline-block text-base hover:text-primary mb-3">Programming</a>
+                                <a href="#blog" class="inline-block text-base hover:text-primary transition-colors mb-3">Programming</a>
                             </li>
                             <li>
-                                <a href="#" class="inline-block text-base hover:text-primary mb-3">Ethical Hacking</a>
+                                <a href="#blog" class="inline-block text-base hover:text-primary transition-colors mb-3">Ethical Hacking</a>
                             </li>
                             <li>
-                                <a href="#" class="inline-block text-base hover:text-primary mb-3">Mecha Fighter
-                                    Keyboard</a>
+                                <a href="#blog" class="inline-block text-base hover:text-primary transition-colors mb-3">Mecha Fighter Keyboard</a>
                             </li>
                         </ul>
                     </div>
                     <div class="w-full px-4 mb-12 md:w-1/3">
                         <h3 class="font-semibold text-xl text-white mb-5">Tautan</h3>
-                        <ul class="text-slate-300">
+                        <ul class="text-slate-400">
                             <li>
-                                <a href="#home" class="inline-block text-base hover:text-primary mb-3">Beranda</a>
+                                <a href="#home" class="inline-block text-base hover:text-primary transition-colors mb-3">Beranda</a>
                             </li>
                             <li>
-                                <a href="#about" class="inline-block text-base hover:text-primary mb-3">Tentang Saya</a>
+                                <a href="#about" class="inline-block text-base hover:text-primary transition-colors mb-3">Tentang Saya</a>
                             </li>
                             <li>
-                                <a href="#portofolio"
-                                    class="inline-block text-base hover:text-primary mb-3">Portofolio</a>
+                                <a href="#portofolio" class="inline-block text-base hover:text-primary transition-colors mb-3">Portofolio</a>
                             </li>
                             <li>
-                                <a href="#clients" class="inline-block text-base hover:text-primary mb-3">Client</a>
+                                <a href="#clients" class="inline-block text-base hover:text-primary transition-colors mb-3">Pengalaman</a>
                             </li>
                             <li>
-                                <a href="#blog" class="inline-block text-base hover:text-primary mb-3">Blog</a>
+                                <a href="#blog" class="inline-block text-base hover:text-primary transition-colors mb-3">Blog</a>
                             </li>
                             <li>
-                                <a href="#contact" class="inline-block text-base hover:text-primary mb-3">Contact</a>
+                                <a href="#contact" class="inline-block text-base hover:text-primary transition-colors mb-3">Kontak</a>
                             </li>
                         </ul>
                     </div>
                 </div>
 
-                <div class="w-full pt-10 border-t border-slate-700">
-                    <div class="flex items-center justify-center mb-5 text">
+                <div class="w-full pt-10 border-t border-slate-800">
+                    <div class="flex items-center justify-center mb-5 gap-3">
                         <!-- YouTube -->
-                        <a href="https://YouTube.com" target="_blank"
-                            class=" text-white w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                            <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                        <a href="https://youtube.com/@georgejusen4440" target="_blank" rel="noopener noreferrer"
+                            aria-label="YouTube"
+                            class="text-slate-300 w-9 h-9 rounded-full flex justify-center items-center border border-slate-700 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300">
+                            <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                                 class="fill-current">
                                 <title>YouTube</title>
                                 <path
                                     d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                             </svg>
                         </a>
-                        <!-- Instagram -->
-                        <a href="https://instagram.com" target="_blank"
-                            class=" text-white w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                            <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                        <!-- Facebook -->
+                        <a href="https://web.facebook.com/profile.php?id=100088055513837" target="_blank"
+                            rel="noopener noreferrer" aria-label="Facebook"
+                            class="text-slate-300 w-9 h-9 rounded-full flex justify-center items-center border border-slate-700 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300">
+                            <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                                 class="fill-current">
-                                <title>YouTube</title>
+                                <title>Facebook</title>
                                 <path
                                     d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
                             </svg>
                         </a>
-                        <!-- facebook -->
-                        <a href="https://instagram.com" target="_blank"
-                            class=" text-white w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                            <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                        <!-- Instagram -->
+                        <a href="https://www.instagram.com/georgejusen_/" target="_blank" rel="noopener noreferrer"
+                            aria-label="Instagram"
+                            class="text-slate-300 w-9 h-9 rounded-full flex justify-center items-center border border-slate-700 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300">
+                            <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                                 class="fill-current">
-                                <title>YouTube</title>
+                                <title>Instagram</title>
                                 <path
                                     d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z" />
                             </svg>
                         </a>
-                        <a href="https://instagram.com" target="_blank"
-                            class=" text-white w-9 h-9 mr-3 rounded-full flex justify-center items-center border border-slate-300 hover:border-primary hover:bg-primary hover:text-white">
-                            <svg width="20" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
+                        <!-- TikTok -->
+                        <a href="https://www.tiktok.com/@georgejusen" target="_blank" rel="noopener noreferrer"
+                            aria-label="TikTok"
+                            class="text-slate-300 w-9 h-9 rounded-full flex justify-center items-center border border-slate-700 hover:border-primary hover:bg-primary hover:text-white transition-all duration-300">
+                            <svg width="18" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"
                                 class="fill-current">
-                                <title>YouTube</title>
+                                <title>TikTok</title>
                                 <path
                                     d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" />
                             </svg>
                         </a>
                     </div>
-                    <p class="font-medium text-xs text-slate-500 text-center">Dibuat dengan <a href="#"
-                            class="font-bold text-primary" target="_blank">George Jusen</a>, Menggunakan <a
-                            href="https://tailwindcss.com" target="_blank" class="font-bold text-sky-500">Tailwind CSS
-                            3</a></p>
+                    <p class="font-medium text-xs text-slate-500 text-center">
+                        Dibuat oleh <a href="#home" class="font-bold text-primary hover:underline">George Jusen</a>,
+                        Menggunakan <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer"
+                            class="font-bold text-sky-500 hover:underline">Tailwind CSS 3</a>
+                    </p>
                 </div>
             </div>
         </footer>
         <!-- Footer End -->
+
         <script src="dist/js/script.js"></script>
     </body>
 
